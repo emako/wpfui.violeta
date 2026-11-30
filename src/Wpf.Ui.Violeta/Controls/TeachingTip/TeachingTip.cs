@@ -459,8 +459,51 @@ public partial class TeachingTip : ContentControl, IControlProtected
     private bool PositionTargetedPopup()
     {
         // Targeted placement is driven by Popup.PlacementTarget + tail visual states (UpdateTail).
-        // WinUI calculated popup offsets manually here; WPF relies on the popup placement APIs instead.
-        return UpdateTail();
+        // Popup only aligns corners, so center the bubble on the target to put the tail on it.
+        var tipDoesNotFit = UpdateTail();
+        var popup = m_popup;
+        var target = m_target;
+        var tip = m_tailOcclusionGrid;
+        if (popup == null || target == null || tip == null)
+        {
+            return tipDoesNotFit;
+        }
+
+        popup.PlacementTarget = target;
+        switch (m_currentEffectiveTipPlacementMode)
+        {
+            case TeachingTipPlacementMode.Top:
+                popup.Placement = PlacementMode.Top;
+                popup.HorizontalOffset = (target.ActualWidth - tip.ActualWidth) / 2;
+                popup.VerticalOffset = 0;
+                break;
+
+            case TeachingTipPlacementMode.Bottom:
+                popup.Placement = PlacementMode.Bottom;
+                popup.HorizontalOffset = (target.ActualWidth - tip.ActualWidth) / 2;
+                popup.VerticalOffset = 0;
+                break;
+
+            case TeachingTipPlacementMode.Left:
+                popup.Placement = PlacementMode.Left;
+                popup.HorizontalOffset = 0;
+                popup.VerticalOffset = (target.ActualHeight - tip.ActualHeight) / 2;
+                break;
+
+            case TeachingTipPlacementMode.Right:
+                popup.Placement = PlacementMode.Right;
+                popup.HorizontalOffset = 0;
+                popup.VerticalOffset = (target.ActualHeight - tip.ActualHeight) / 2;
+                break;
+
+            default:
+                popup.Placement = PlacementMode.Bottom;
+                popup.HorizontalOffset = 0;
+                popup.VerticalOffset = 0;
+                break;
+        }
+
+        return tipDoesNotFit;
     }
 
     private bool PositionUntargetedPopup()
