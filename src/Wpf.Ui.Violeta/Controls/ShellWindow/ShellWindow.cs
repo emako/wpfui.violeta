@@ -199,9 +199,15 @@ public partial class ShellWindow : Window
             return;
         }
 
-        _ = WindowBackdrop.SetWindowChrome(this, newValue);
+        // Glass frame is applied before the support check. On Wine (reported as 6.1) that still
+        // punches the whole client area, and nothing paints a background afterwards.
+        WindowBackdropPreference effective = WindowBackdrop.IsSupported(newValue)
+            ? newValue
+            : WindowBackdropPreference.None;
 
-        if (newValue == WindowBackdropPreference.None)
+        _ = WindowBackdrop.SetWindowChrome(this, effective);
+
+        if (effective == WindowBackdropPreference.None)
         {
             _ = WindowBackdrop.RemoveBackdrop(this);
 

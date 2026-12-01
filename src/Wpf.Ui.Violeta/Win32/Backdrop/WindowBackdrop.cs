@@ -24,6 +24,12 @@ public static class WindowBackdrop
     /// <returns><see langword="true"/> if the selected backdrop type is supported on current platform.</returns>
     public static bool IsSupported(WindowBackdropPreference backdropType)
     {
+        // Wine reports 6.1 here and has no DWM compositor. A glass frame would leave the client area blank.
+        if (backdropType != WindowBackdropPreference.None && WineRuntime.IsRunningUnderWine())
+        {
+            return false;
+        }
+
         // Win XP = 5.1
         // Vista = 6.0
         // Win7 = 6.1
@@ -392,7 +398,8 @@ public static class WindowBackdrop
 
         // GlassFrameThickness = -1 extends the DWM glass frame over the entire client area,
         // which is required for Mica / Acrylic / Tabbed system backdrops to be visible.
-        Thickness glassFrameThickness = backdrop == WindowBackdropPreference.None
+        // Unsupported platforms, including Wine, keep a real client frame and paint their own background.
+        Thickness glassFrameThickness = backdrop == WindowBackdropPreference.None || !IsSupported(backdrop)
             ? new Thickness(1d)
             : new Thickness(-1d);
 
@@ -416,4 +423,27 @@ file static class App
 {
     public static readonly bool IsWin11 = Environment.OSVersion.Version >= new Version(10, 0, 21996);
     public static readonly bool IsWin10 = !IsWin11 && Environment.OSVersion.Version >= new Version(10, 0);
+}
+
+file static class WineRuntime
+{
+    private static bool? runningUnderWine;
+
+    public static bool IsRunningUnderWine()
+    {
+        if (runningUnderWine.HasValue)
+        {
+            return runningUnderWine.Value;
+        }
+
+        nint module = GetModuleHandle("ntdll.dll");
+        runningUnderWine = module != 0 && GetProcAddress(module, "wine_get_version") != 0;
+        return runningUnderWine.Value;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern nint GetModuleHandle(string lpModuleName);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
+    private static extern nint GetProcAddress(nint hModule, string procName);
 }
