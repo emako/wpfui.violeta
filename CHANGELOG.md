@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are aggregated from [GitHub Releases](https://github.com/emako/wpfui.violeta/releases).
 
+## [4.3.0.25] - 2026-12-01
+
+* Fix TeachingTip tail missing the target because the popup only aligns a corner
+* Fix blank client area under Wine by skipping the unsupported glass frame
+
 ## [4.3.0.24] - 2026-11-27
 
 * Fix SizeToContent windows keeping the system frame after WindowChrome is applied
