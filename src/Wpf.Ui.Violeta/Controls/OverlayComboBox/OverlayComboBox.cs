@@ -347,6 +347,10 @@ public class OverlayComboBox : Selector
 
         ScrollViewer.SetHorizontalScrollBarVisibility(_dropDownList, ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(_dropDownList, ScrollBarVisibility.Auto);
+        ScrollViewer.SetCanContentScroll(_dropDownList, true);
+        VirtualizingPanel.SetIsVirtualizing(_dropDownList, true);
+        VirtualizingPanel.SetVirtualizationMode(_dropDownList, VirtualizationMode.Recycling);
+        _dropDownList.ItemsPanel = CreateDropDownItemsPanelTemplate();
         _dropDownList.SelectionChanged += OnDropDownListSelectionChanged;
 
         CornerRadius cornerRadius = TryFindResource("PopupCornerRadius") as CornerRadius? ?? new CornerRadius(8);
@@ -388,10 +392,21 @@ public class OverlayComboBox : Selector
         scrollViewer.SetValue(Control.PaddingProperty, new Thickness(0));
         scrollViewer.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Disabled);
         scrollViewer.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, ScrollBarVisibility.Auto);
+        scrollViewer.SetValue(ScrollViewer.CanContentScrollProperty, true);
 
         var itemsPresenter = new FrameworkElementFactory(typeof(ItemsPresenter));
         scrollViewer.AppendChild(itemsPresenter);
         template.VisualTree = scrollViewer;
+        return template;
+    }
+
+    private static ItemsPanelTemplate CreateDropDownItemsPanelTemplate()
+    {
+        var panel = new FrameworkElementFactory(typeof(VirtualizingStackPanel));
+        panel.SetValue(VirtualizingPanel.IsVirtualizingProperty, true);
+        panel.SetValue(VirtualizingPanel.VirtualizationModeProperty, VirtualizationMode.Recycling);
+        var template = new ItemsPanelTemplate(panel);
+        template.Seal();
         return template;
     }
 
