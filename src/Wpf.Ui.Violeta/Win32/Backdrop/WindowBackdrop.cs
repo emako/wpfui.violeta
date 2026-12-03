@@ -391,7 +391,7 @@ public static class WindowBackdrop
             ? thickness
             : new Thickness(DefaultResizeBorderThickness);
 
-        if (window.ResizeMode == ResizeMode.NoResize)
+        if (window.ResizeMode is not (ResizeMode.CanResize or ResizeMode.CanResizeWithGrip))
         {
             resizeBorder = default;
         }
