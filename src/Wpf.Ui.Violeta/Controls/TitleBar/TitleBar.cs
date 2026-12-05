@@ -531,15 +531,21 @@ public partial class TitleBar : ContentControl
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
         _ownerWindow = Window.GetWindow(this);
-        _ownerWindow.Activated += OnOwnerWindowActivated;
-        _ownerWindow.Deactivated += OnOwnerWindowDeactivated;
+        if (_ownerWindow != null)
+        {
+            _ownerWindow.Activated += OnOwnerWindowActivated;
+            _ownerWindow.Deactivated += OnOwnerWindowDeactivated;
+        }
         UpdateIsActiveFromOwnerWindow();
     }
 
     private void OnUnloaded(object? sender, RoutedEventArgs e)
     {
-        _ownerWindow.Activated -= OnOwnerWindowActivated;
-        _ownerWindow.Deactivated -= OnOwnerWindowDeactivated;
+        if (_ownerWindow != null)
+        {
+            _ownerWindow.Activated -= OnOwnerWindowActivated;
+            _ownerWindow.Deactivated -= OnOwnerWindowDeactivated;
+        }
     }
 
     private void OnOwnerWindowActivated(object? sender, EventArgs e)
