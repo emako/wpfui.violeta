@@ -5,6 +5,13 @@
     -->
     <FontFamily x:Key="SymbolThemeFontFamily">pack://application:,,,/Wpf.Ui.Violeta;component/Resources/Fonts/Segoe Fluent Icons.ttf#Segoe Fluent Icons</FontFamily>
     <FontFamily x:Key="CustomSymbolThemeFontFamily">pack://application:,,,/Wpf.Ui.Violeta;component/Resources/Fonts/Violeta Fluent Icons.ttf#Violeta Fluent Icons</FontFamily>
+    <!--
+        WPF-UI hardcodes ContentControlThemeFontFamily to "Segoe Ui".
+        When an app does not replace that key, controls bound to it diverge from the
+        system UI font (SystemFonts.MessageFontFamily, e.g. Microsoft YaHei UI on zh-CN).
+        A later merged dictionary still wins, so Gallery can keep its own face.
+    -->
+    <x:Static x:Key="ContentControlThemeFontFamily" Member="SystemFonts.MessageFontFamily" />
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/Wpf.Ui.Violeta;component/Resources/Variables.xaml" />
         <ResourceDictionary Source="pack://application:,,,/Wpf.Ui.Violeta;component/Controls/NavigationView/Compat/Controls/Frame.xaml" />
