@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are aggregated from [GitHub Releases](https://github.com/emako/wpfui.violeta/releases).
 
+## [4.3.0.26] - 2026-12-14
+
+* Align default content font with the system UI font
+* Fix potential NullReferenceException in TitleBar window event handlers [#52](https://github.com/emako/wpfui.violeta/issues/52)
+
 ## [4.3.0.25] - 2026-12-01
 
+* Improve ToggleComboBox and OverlayComboBox large list performance
+* Use VirtualizingStackPanel in ComboBox to improve large list performance
+* Fix NumberBox button vertical alignment and compact margin
+* Add drop shadow hotfix for Flyout without blurring content
+* Fix potential OverflowException when unpacking lParam coordinates
+* Fix WindowChrome ResizeBorderThickness for non-resizable modes
+* Fix button pressed and disabled foreground on the control itself
 * Fix TeachingTip tail missing the target because the popup only aligns a corner
 * Fix blank client area under Wine by skipping the unsupported glass frame
 
