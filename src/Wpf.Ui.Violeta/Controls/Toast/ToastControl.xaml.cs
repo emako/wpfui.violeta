@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
-using Wpf.Ui.Violeta.Win32;
 
 namespace Wpf.Ui.Violeta.Controls;
 
@@ -92,6 +91,7 @@ public partial class ToastControl : UserControl
 
             Window.LocationChanged += OnUpdatePosition;
             Window.SizeChanged += OnUpdatePosition;
+            Window.DpiChanged += OnUpdatePosition;
 
             // Register this toast with the manager
             Toast.RegisterToast(Window, this);
@@ -117,15 +117,7 @@ public partial class ToastControl : UserControl
         });
 
         Timer = new DispatcherTimer();
-        Timer.Tick += (_, _) =>
-        {
-            Timer.Stop();
-            // Reposition remaining toasts before this popup starts closing.
-            UnregisterSafely();
-            Popup.IsOpen = false;
-            Window.LocationChanged -= OnUpdatePosition;
-            Window.SizeChanged -= OnUpdatePosition;
-        };
+        Timer.Tick += (_, _) => Close();
         Timer.Interval = TimeSpan.FromMilliseconds(Options?.Time ?? ToastConfig.NormalTime);
         Timer.Start();
     }
@@ -148,6 +140,13 @@ public partial class ToastControl : UserControl
             {
                 return;
             }
+
+            // The popup has its own HWND and can retain a different DPI from the owner.
+            // Scale the layout while keeping RenderSize and placement offsets in owner DIPs.
+            var ownerDpi = VisualTreeHelper.GetDpi(Window);
+            var popupDpi = VisualTreeHelper.GetDpi(this);
+            PopupDpiScale.ScaleX = ownerDpi.DpiScaleX / popupDpi.DpiScaleX;
+            PopupDpiScale.ScaleY = ownerDpi.DpiScaleY / popupDpi.DpiScaleY;
 
             SetPopupOffset(Popup, this);
 
@@ -190,12 +189,6 @@ public partial class ToastControl : UserControl
         double popupHeight = popup.Child.RenderSize.Height;
 
         Thickness offset = toast.OffsetMargin;
-
-        if (popup.PlacementTarget == null)
-        {
-            ownerWidth = SystemParameters.WorkArea.Size.Width * DpiHelper.ScaleX;
-            ownerHeight = SystemParameters.WorkArea.Size.Height * DpiHelper.ScaleY;
-        }
 
         // Calculate stacking offset for this toast
         double stackingOffset = CalculateStackingOffset(toast);
@@ -303,6 +296,7 @@ public partial class ToastControl : UserControl
         Popup.IsOpen = false;
         Window.LocationChanged -= OnUpdatePosition;
         Window.SizeChanged -= OnUpdatePosition;
+        Window.DpiChanged -= OnUpdatePosition;
     }
 
     private void UnregisterSafely()
