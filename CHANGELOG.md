@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are aggregated from [GitHub Releases](https://github.com/emako/wpfui.violeta/releases).
 
+## [4.3.0.27] - 2026-12-18
+
+* Fix Toast scaling when the popup and owner window use different DPI values [#54](https://github.com/emako/wpfui.violeta/pull/54)
+* Add an application-wide configuration template for toasts
+
 ## [4.3.0.26] - 2026-12-14
 
 * Align default content font with the system UI font
