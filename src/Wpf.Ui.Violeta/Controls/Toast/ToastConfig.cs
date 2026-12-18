@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Media;
 
 namespace Wpf.Ui.Violeta.Controls;
@@ -10,8 +11,12 @@ namespace Wpf.Ui.Violeta.Controls;
 /// Use per-instance <see cref="IsStacked"/> or the global default <see cref="Toast.IsStacked"/>.
 /// Defaults: 2 s lifetime, top-center, no icon, 15 px edge inset, not stacked.
 /// </remarks>
-public sealed class ToastConfig()
+public sealed class ToastConfig() : ICloneable
 {
+    // Distinguish omitted arguments from explicit overrides such as TopCenter and 2000 ms.
+    internal const ToastLocation UnspecifiedLocation = (ToastLocation)(-1);
+    internal const int UnspecifiedTime = -1;
+
     /// <summary>Short auto-close duration (1500 ms).</summary>
     public const int FastTime = 1500;
 
@@ -77,6 +82,15 @@ public sealed class ToastConfig()
     /// </summary>
     public static int MaxStacked { get; set; } = 25;
 
+    /// <summary>
+    /// Optional application-wide template for new toasts. Set to null to restore the built-in defaults.
+    /// </summary>
+    /// <remarks>
+    /// Each helper copies the template and applies its icon and any supplied arguments.
+    /// An explicit configuration passed to <see cref="Toast.Show"/> takes precedence over the template.
+    /// </remarks>
+    public static ToastConfig? ToastConfigTemplate { get; set; }
+
     /// <summary>Creates a config with common show parameters.</summary>
     /// <param name="icon">Toast icon.</param>
     /// <param name="location">Window anchor.</param>
@@ -93,4 +107,18 @@ public sealed class ToastConfig()
         Time = time;
         IsStacked = Toast.IsStacked;
     }
+
+    /// <summary>Copies this configuration and clones the border brush if it is mutable.</summary>
+    public ToastConfig Clone()
+    {
+        var copy = (ToastConfig)MemberwiseClone();
+        if (BorderBrush is { IsFrozen: false })
+        {
+            copy.BorderBrush = BorderBrush.CloneCurrentValue();
+        }
+
+        return copy;
+    }
+
+    object ICloneable.Clone() => Clone();
 }

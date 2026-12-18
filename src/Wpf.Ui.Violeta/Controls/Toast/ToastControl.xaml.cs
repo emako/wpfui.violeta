@@ -38,7 +38,7 @@ public partial class ToastControl : UserControl
     {
         InitializeComponent();
         DataContext = this;
-        Options = options;
+        Options = options ?? ToastConfig.ToastConfigTemplate?.Clone();
 
         if (Options != null)
         {
@@ -61,7 +61,7 @@ public partial class ToastControl : UserControl
         Message = message;
         Owner = owner ?? Application.Current.MainWindow;
         Window = Window.GetWindow(Owner);
-        IsStacked = options?.IsStacked ?? Toast.IsStacked;
+        IsStacked = Options?.IsStacked ?? Toast.IsStacked;
         if (Window != null)
         {
             Window.Closed += (s, e) => Close();
