@@ -13,6 +13,9 @@
     FontSize="16"
     Opacity="1"
     mc:Ignorable="d">
+    <UserControl.LayoutTransform>
+        <ScaleTransform x:Name="PopupDpiScale" />
+    </UserControl.LayoutTransform>
     <UserControl.Resources>
         <FontFamily x:Key="SymbolThemeFontFamily">pack://application:,,,/Wpf.Ui.Violeta;component/Resources/Fonts/Segoe Fluent Icons.ttf#Segoe Fluent Icons</FontFamily>
     </UserControl.Resources>
