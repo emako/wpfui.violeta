@@ -3,9 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.IO;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Windows;
 using Wpf.Ui.Violeta.Resources;
 using Wpf.Ui.Violeta.Win32;
@@ -71,6 +69,7 @@ internal partial class TrayIconManager
         };
 
         _iconHost.LeftDoubleClick += (_, _) => ActivateOrRestoreMainWindow();
+        Application.Current.Exit += (_, _) => _iconHost.Dispose();
     }
 
     public static TrayIconManager GetInstance()
@@ -209,31 +208,20 @@ internal partial class TrayIconManager : ObservableObject
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = GetExecutablePath(),
+                    FileName = Assembly.GetEntryAssembly()!.Location,
                     WorkingDirectory = Environment.CurrentDirectory,
                     UseShellExecute = true,
                 },
             };
-            process.Start();
+            if (!process.Start())
+                return;
         }
         catch (Win32Exception)
         {
             return;
         }
 
-        Process.GetCurrentProcess().Kill();
-
-        static string GetExecutablePath()
-        {
-            string fileName = AppDomain.CurrentDomain.FriendlyName;
-
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                fileName += ".exe";
-            }
-
-            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
-        }
+        Exit();
     }
 
     [RelayCommand]

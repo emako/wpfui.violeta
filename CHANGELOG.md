@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are aggregated from [GitHub Releases](https://github.com/emako/wpfui.violeta/releases).
 
+## [4.3.0.28] - 2026-12-24
+
+* Release tray windows on confirmed Windows session end and dispose the Gallery tray icon on exit and restart [QuickLook #2091](https://github.com/QL-Win/QuickLook/issues/2091)
+* Queue cross-thread tray disposal once on the owning thread and report posting failures so callers can retry
+* Isolate each tray window's callback and keep it alive until its window class is unregistered
+
 ## [4.3.0.27] - 2026-12-18
 
 * Fix Toast scaling when the popup and owner window use different DPI values [#54](https://github.com/emako/wpfui.violeta/pull/54)

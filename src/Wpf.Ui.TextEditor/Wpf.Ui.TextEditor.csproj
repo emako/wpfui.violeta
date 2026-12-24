@@ -11,9 +11,9 @@
         <Nullable>enable</Nullable>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <AssemblyVersion>4.3.0.27</AssemblyVersion>
-        <FileVersion>4.3.0.27</FileVersion>
-        <Version>$(VersionPrefix)4.3.0.27</Version>
+        <AssemblyVersion>4.3.0.28</AssemblyVersion>
+        <FileVersion>4.3.0.28</FileVersion>
+        <Version>$(VersionPrefix)4.3.0.28</Version>
         <Authors>ema</Authors>
         <Company>ema</Company>
         <Description>WPF UI TextEditor is based on WPF UI, and provides the TextBox-like viewer.</Description>

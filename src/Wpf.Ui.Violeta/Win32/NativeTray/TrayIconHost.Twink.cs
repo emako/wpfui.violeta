@@ -54,7 +54,7 @@ public partial class TrayIconHost
 
     private void StartTwink()
     {
-        if (!IsVisible || hWnd == IntPtr.Zero)
+        if (!IsVisible || WindowHandle == IntPtr.Zero)
             return;
 
         _twinkShowingIcon = true;
@@ -64,9 +64,9 @@ public partial class TrayIconHost
 
     private void StopTwink(bool restoreIcon)
     {
-        if (_twinkTimerRunning && hWnd != IntPtr.Zero)
+        if (_twinkTimerRunning && WindowHandle != IntPtr.Zero)
         {
-            _ = User32.KillTimer(hWnd, TwinkTimerId);
+            _ = User32.KillTimer(WindowHandle, TwinkTimerId);
             _twinkTimerRunning = false;
         }
 
@@ -78,14 +78,14 @@ public partial class TrayIconHost
 
     private void RestartTwinkTimer()
     {
-        if (hWnd == IntPtr.Zero)
+        if (WindowHandle == IntPtr.Zero)
             return;
 
         if (_twinkTimerRunning)
-            _ = User32.KillTimer(hWnd, TwinkTimerId);
+            _ = User32.KillTimer(WindowHandle, TwinkTimerId);
 
         uint intervalMs = (uint)Math.Max(1, (int)_twinkInterval.TotalMilliseconds);
-        _ = User32.SetTimer(hWnd, TwinkTimerId, intervalMs, IntPtr.Zero);
+        _ = User32.SetTimer(WindowHandle, TwinkTimerId, intervalMs, IntPtr.Zero);
         _twinkTimerRunning = true;
     }
 
