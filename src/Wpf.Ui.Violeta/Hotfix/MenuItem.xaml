@@ -3,6 +3,7 @@
     otherwise WPF rasterizes menu text (blurry glyphs). Pairs with Hotfix/ContextMenu.xaml.
     Also drops upstream From=-90 slide-in on open.
     SubmenuItem: center Header/InputGesture so IsCheckable checkbox rows align text.
+    Give idle items a transparent background so padding participates in hit testing.
 -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -140,6 +141,8 @@
                 x:Name="Border"
                 Grid.Row="1"
                 Margin="4,1,4,1"
+                Background="Transparent"
+                BorderBrush="Transparent"
                 BorderThickness="1"
                 CornerRadius="4">
                 <Grid x:Name="MenuItemContent" Margin="8,6,8,6">
@@ -534,6 +537,8 @@
                 x:Name="Border"
                 Grid.Row="1"
                 Margin="4,1,4,1"
+                Background="Transparent"
+                BorderBrush="Transparent"
                 BorderThickness="1"
                 CornerRadius="4">
                 <Grid x:Name="MenuItemContent" Margin="8,6,8,6">
@@ -767,6 +772,7 @@
     </ControlTemplate>
 
     <Style x:Key="WpfUiMenuItem" TargetType="{x:Type controls:MenuItem}">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
