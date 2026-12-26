@@ -62,7 +62,7 @@
         <PackageReference Include="WPF-UI" Version="4.3.0" />
         <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
         <PackageReference Include="HtmlAgilityPack" Version="1.11.42" />
-        <PackageReference Include="YamlDotNet" Version="15.1.2" />
+        <PackageReference Include="YamlDotNet" Version="18.1.2" />
     </ItemGroup>
 
 </Project>
