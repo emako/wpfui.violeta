@@ -290,7 +290,7 @@
                                     <controls:EffectThicknessDecorator
                                         AnimationDelay="00:00:00.167"
                                         AnimationElement="{Binding ElementName=DropDownBorder}"
-                                        Thickness="30,0,30,30">
+                                        Thickness="16,0,16,24">
                                         <Border
                                             x:Name="DropDownBorder"
                                             MinWidth="{Binding ActualWidth, ElementName=ContentBorder}"
