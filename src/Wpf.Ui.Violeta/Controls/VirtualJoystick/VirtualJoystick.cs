@@ -115,6 +115,7 @@ public class VirtualJoystick : Control
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
         IsVisibleChanged += OnIsVisibleChanged;
+        LostKeyboardFocus += OnLostKeyboardFocus;
     }
 
     /// <summary>Gets or sets the diameter of the joystick surface.</summary>
@@ -210,6 +211,7 @@ public class VirtualJoystick : Control
             _surface.MouseLeftButtonDown += OnSurfaceMouseLeftButtonDown;
             _surface.MouseLeftButtonUp += OnSurfaceMouseLeftButtonUp;
             _surface.MouseMove += OnSurfaceMouseMove;
+            _surface.LostMouseCapture += OnSurfaceLostMouseCapture;
         }
 
         RefreshLayout();
@@ -254,10 +256,16 @@ public class VirtualJoystick : Control
 
     private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
-        if (Visibility != Visibility.Visible)
+        // 父容器隐藏时，控件自己的 Visibility 仍可能是 Visible，必须看实际是否可见。
+        if (e.NewValue is false)
         {
             Reset();
         }
+    }
+
+    private void OnLostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        Reset();
     }
 
     private void OnSurfaceMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -298,6 +306,14 @@ public class VirtualJoystick : Control
         _isMouseActive = false;
         ApplyKeyboardState();
         e.Handled = true;
+    }
+
+    private void OnSurfaceLostMouseCapture(object sender, MouseEventArgs e)
+    {
+        if (_isMouseDragging)
+        {
+            Reset();
+        }
     }
 
     private void OnHostPreviewKeyDown(object sender, KeyEventArgs e)
@@ -389,13 +405,14 @@ public class VirtualJoystick : Control
     private void Reset()
     {
         _pressedKeys.Clear();
-        if (_isMouseDragging)
+        bool wasMouseDragging = _isMouseDragging;
+        _isMouseDragging = false;
+        _isMouseActive = false;
+        if (wasMouseDragging)
         {
             _surface?.ReleaseMouseCapture();
         }
 
-        _isMouseDragging = false;
-        _isMouseActive = false;
         SetVector(new Point(), true);
     }
 
@@ -574,6 +591,7 @@ public class VirtualJoystick : Control
             _surface.MouseLeftButtonDown -= OnSurfaceMouseLeftButtonDown;
             _surface.MouseLeftButtonUp -= OnSurfaceMouseLeftButtonUp;
             _surface.MouseMove -= OnSurfaceMouseMove;
+            _surface.LostMouseCapture -= OnSurfaceLostMouseCapture;
         }
     }
 }
