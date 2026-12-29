@@ -129,16 +129,6 @@ public static class FlyoutService
                     }
                 }
 
-                // Following code is based on the Flyout control default template.
-                // If default template is changed, this code will not work.
-                // Check WPF-UI v3.0.5 since.
-                if (flyout.Content is not null)
-                {
-                    UIElement? contentElement = flyout.Content as UIElement;
-                    flyout.Content = null;
-                    ((System.Windows.Controls.Border)popup.Child).Child = contentElement;
-                }
-
                 // Spoof the flyout opening state.
                 flyout.IsOpen = popup.IsOpen = true;
             }
