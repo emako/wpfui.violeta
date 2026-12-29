@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are aggregated from [GitHub Releases](https://github.com/emako/wpfui.violeta/releases).
 
+## [4.3.0.30] - 2026-12-29
+
+* Fix a FlyoutService regression that prevented flyouts from opening and cleared their content
+
 ## [4.3.0.29] - 2026-12-26
 
 * Fix dropdown alignment near screen edges for ComboBox, NumberComboBox, and ToggleComboBox
