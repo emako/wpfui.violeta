@@ -6,7 +6,7 @@
     xmlns:ui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
 
     <Style BasedOn="{StaticResource DefaultTextBoxStyle}" TargetType="{x:Type TextBox}">
-        <Setter Property="local:InputAssist.PlaceCaretOnPaddingClick" Value="True" />
+        <local:PlaceCaretOnPaddingClickBehavior />
     </Style>
 
     <Style x:Key="TransparentTextBoxStyle" TargetType="{x:Type TextBox}">
