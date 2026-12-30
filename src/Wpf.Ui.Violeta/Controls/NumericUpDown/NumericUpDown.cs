@@ -574,6 +574,35 @@ public abstract class NumericUpDown : Control
         }
     }
 
+    protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        base.OnPreviewMouseLeftButtonDown(e);
+        if (e.Handled || e.ClickCount != 1 || Keyboard.Modifiers != ModifierKeys.None
+            || _textBox is not { IsEnabled: true, IsReadOnly: false } textBox
+            || _dragPanel?.Visibility == Visibility.Visible)
+            return;
+
+        // Padding clicks hit the inner ScrollViewer. Clicks at the outer edge hit the control's border.
+        bool onPadding = e.OriginalSource is ScrollViewer host && host.TemplatedParent == textBox;
+        bool onBorder = e.OriginalSource is Border { Name: "ContentBorder" } border && border.TemplatedParent == this;
+        if (!onPadding && !onBorder)
+            return;
+
+        Point point = e.GetPosition(textBox);
+        if (point.X < -BorderThickness.Left || point.X > textBox.ActualWidth + BorderThickness.Right || !textBox.Focus())
+            return;
+
+        int index = textBox.GetCharacterIndexFromPoint(point, snapToText: true);
+        if (index < 0)
+            return;
+
+        // Choose the nearest character edge, even when the click is above or below the text.
+        Rect leading = textBox.GetRectFromCharacterIndex(index);
+        Rect trailing = textBox.GetRectFromCharacterIndex(index, trailingEdge: true);
+        textBox.CaretIndex = Math.Abs(point.X - trailing.X) < Math.Abs(point.X - leading.X) ? index + 1 : index;
+        e.Handled = true;
+    }
+
     // --- Mouse wheel ---------------------------------------------------------
 
     protected override void OnMouseWheel(MouseWheelEventArgs e)
