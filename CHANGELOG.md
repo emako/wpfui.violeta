@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Release notes are aggregated from [GitHub Releases](https://github.com/emako/wpfui.violeta/releases).
 
+## [4.3.0.31] - 2026-12-30
+
+* Fix caret placement when clicking the left or right padding of a single-line TextBox
+* Move TextBox padding click handling into an internal behavior
+* Fix caret placement when clicking the padding or border of a NumericUpDown
+
 ## [4.3.0.30] - 2026-12-29
 
 * Fix a FlyoutService regression that prevented flyouts from opening and cleared their content
